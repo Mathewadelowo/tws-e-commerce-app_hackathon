@@ -10,7 +10,7 @@ EasyShop is a modern, full-stack e-commerce platform built with Next.js 14, Type
 
 ## ✨ Features
 
-- 🎨 Modern and responsive UI with dark mode support
+- 🎨 Modern and responsive UI with dark mode supports
 - 🔐 Secure JWT-based authentication
 - 🛒 Real-time cart management with Redux
 - 📱 Mobile-first design approach
