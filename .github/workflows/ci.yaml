@@ -88,13 +88,13 @@ jobs:
           context: .
           load: true
           push: false
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/ecommerce-app:.git-sha-${{ github.sha }}
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/ecommerce-app:git-sha-${{ github.sha }}
 
       - name: Trivy scan Docker image
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: "image"
-          scan-ref: ${{ vars.DOCKERHUB_USERNAME }}/ecommerce-app:.git-sha-${{ github.sha }}
+          scan-ref: ${{ vars.DOCKERHUB_USERNAME }}/ecommerce-app:git-sha-${{ github.sha }}
           scanners: "vuln,misconfig,secret"
           severity: "CRITICAL,HIGH"
           ignore-unfixed: true
@@ -110,7 +110,7 @@ jobs:
 
       - name: Push Docker image to Docker Hub
         run: |
-          docker push ${{ vars.DOCKERHUB_USERNAME }}/ecommerce-app:.git-sha-${{ github.sha }}
+          docker push ${{ vars.DOCKERHUB_USERNAME }}/ecommerce-app:git-sha-${{ github.sha }}
          
          
          
