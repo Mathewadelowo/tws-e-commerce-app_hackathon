@@ -74,8 +74,6 @@ jobs:
     needs: trivy-fs-scan
     permissions:
       contents: read
-      packages: write
-      pull-requests: write
 
     steps:
       - name: Checkout code
