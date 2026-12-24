@@ -18,6 +18,13 @@ COPY .db ./.db
 RUN npm install
 RUN npm install --save-dev @types/mongoose
 
+# Add a non-root user and switch to it
+RUN addgroup -S node && adduser -S appuser -G node \
+    && chown -R appuser:node /app
+
+# Switch to non-root user
+USER appuser
+
 # Set environment variables
 ENV NODE_ENV=development
 
