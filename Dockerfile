@@ -26,7 +26,7 @@ FROM node:18-alpine AS runner
 WORKDIR /app
 
 # Add a non-root user to run the application
-RUN addgroup -S node && adduser -S appuser -G node
+RUN adduser -S appuser -G node
 
 # Copy necessary files from builder stage
 COPY --from=builder --chown=appuser:node /app/.next/standalone ./
