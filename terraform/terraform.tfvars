@@ -11,3 +11,5 @@ private_subnets = {
   "eu-north-1a" = "172.16.3.0/24"
   "eu-north-1b" = "172.16.4.0/24"
 }
+
+cluster_name = "easy-shop-cluster"

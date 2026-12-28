@@ -14,3 +14,9 @@ variable "private_subnets" {
   type = map(string)
 }
 
+variable "cluster_name" {
+  description = "The name of the EKS cluster"
+  type = string
+
+}
+
