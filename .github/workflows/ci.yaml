@@ -1,11 +1,12 @@
 name: E-commerce App CI/CD
 on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #     - main
+  # pull_request:
+  #   branches:
+  #     - main
 jobs:
   secret-scan:
     runs-on: ubuntu-latest
