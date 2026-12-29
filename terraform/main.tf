@@ -175,24 +175,24 @@ resource "aws_security_group" "eks_sg" {
   }
 }
 
-# Eks Cluster Creation
-# resource "aws_eks_cluster" "main_eks" {
-#   name = var.cluster_name
+#Eks Cluster Creation
+resource "aws_eks_cluster" "main_eks" {
+  name = var.cluster_name
 
-#   role_arn = aws_iam_role.cluster.arn
-#   version  = var.eks_cluster_version
+  role_arn = aws_iam_role.cluster.arn
+  version  = var.eks_cluster_version
 
-#   vpc_config {
-#     subnet_ids = [
-#       aws_subnet.az1.id,
-#       aws_subnet.az2.id,
-#       aws_subnet.az3.id,
-#     ]
-#   }
-#   depends_on = [
-#     aws_iam_role_policy_attachment.cluster_AmazonEKSClusterPolicy,
-#   ]
-# }
+  vpc_config {
+    subnet_ids = [
+      aws_subnet.az1.id,
+      aws_subnet.az2.id,
+      aws_subnet.az3.id,
+    ]
+  }
+  depends_on = [
+    aws_iam_role_policy_attachment.cluster_AmazonEKSClusterPolicy,
+  ]
+}
 
 
 
