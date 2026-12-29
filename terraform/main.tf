@@ -15,10 +15,11 @@ resource "aws_subnet" "public" {
 
   vpc_id            = aws_vpc.main.id
   cidr_block        = each.value
-  availability_zone = each.key
+  availability_zone = each.key  
 
   tags = {
-    Name = "${var.vpc_name}-public"
+    Name = "${var.vpc_name}-public-${each.key}"
+    "kubernetes.io/role/elb" = "1"
   }
 }
 
@@ -30,7 +31,8 @@ resource "aws_subnet" "private" {
   availability_zone = each.key
 
   tags = {
-    Name = "${var.vpc_name}-private"
+    Name = "${var.vpc_name}-private-${each.key}"
+    "kubernetes.io/role/internal-elb" = "1"
   }
 }
 
@@ -184,9 +186,7 @@ resource "aws_eks_cluster" "main_eks" {
 
   vpc_config {
     subnet_ids = [
-      aws_subnet.az1.id,
-      aws_subnet.az2.id,
-      aws_subnet.az3.id,
+      for subnet in aws_subnet.private : subnet.id
     ]
   }
   depends_on = [
