@@ -13,3 +13,4 @@ private_subnets = {
 }
 
 cluster_name = "easy-shop-cluster"
+eks_cluster_version = "1.35"
