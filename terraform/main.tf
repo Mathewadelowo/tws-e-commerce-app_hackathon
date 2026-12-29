@@ -181,13 +181,13 @@ resource "aws_security_group" "eks_sg" {
 resource "aws_eks_cluster" "main_eks" {
   name = var.cluster_name
 
-  role_arn = aws_iam_role.cluster.arn
+  role_arn = aws_iam_role.eks_cluster_role.arn
   version  = var.eks_cluster_version
 
  vpc_config {
     subnet_ids = concat(
       values(aws_subnet.public)[*].id,
-      values(aws_subnet.private_app)[*].id
+      values(aws_subnet.private)[*].id
     )
  }
   depends_on = [
