@@ -184,13 +184,14 @@ resource "aws_eks_cluster" "main_eks" {
   role_arn = aws_iam_role.cluster.arn
   version  = var.eks_cluster_version
 
-  vpc_config {
-    subnet_ids = [
-      for subnet in aws_subnet.private : subnet.id
-    ]
-  }
+ vpc_config {
+    subnet_ids = concat(
+      values(aws_subnet.public)[*].id,
+      values(aws_subnet.private_app)[*].id
+    )
+ }
   depends_on = [
-    aws_iam_role_policy_attachment.cluster_AmazonEKSClusterPolicy,
+    aws_iam_role_policy_attachment.eks_cluster_policy_attachment
   ]
 }
 
