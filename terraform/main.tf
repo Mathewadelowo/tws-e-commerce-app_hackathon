@@ -150,7 +150,7 @@ tags = {
 
 # Security Group Creation for Eks Cluster
 resource "aws_security_group" "eks_sg" {
-  name        = "eks-sg"
+  name        = "${var.cluster_name}-sg"
   description = "Security group for EKS cluster"
   vpc_id      = aws_vpc.main.id
 
@@ -174,3 +174,26 @@ resource "aws_security_group" "eks_sg" {
     Name = "eks-sg"
   }
 }
+
+# Eks Cluster Creation
+# resource "aws_eks_cluster" "main_eks" {
+#   name = var.cluster_name
+
+#   role_arn = aws_iam_role.cluster.arn
+#   version  = var.eks_cluster_version
+
+#   vpc_config {
+#     subnet_ids = [
+#       aws_subnet.az1.id,
+#       aws_subnet.az2.id,
+#       aws_subnet.az3.id,
+#     ]
+#   }
+#   depends_on = [
+#     aws_iam_role_policy_attachment.cluster_AmazonEKSClusterPolicy,
+#   ]
+# }
+
+
+
+
